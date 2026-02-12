@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop2Life - Smart Water Supply & Complaint Management</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --secondary-cyan: #00bcd4;
+            --light-blue: #f2f7ff;
+            --water-gradient: linear-gradient(135deg, #0056b3, #00bcd4);
+            --eco-green: #2e8b57; /* added eco accent */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--water-gradient);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            text-decoration: none;
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #ffeb3b !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Hero Carousel */
+        .hero-carousel {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-item {
+            height: 100vh;
+            min-height: 600px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,86,179,0.8), rgba(0,188,212,0.6));
+            z-index: 1;
+        }
+        
+        .carousel-item.slide-1 {
+            background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+        
+        .carousel-item.slide-2 {
+            background-image: url('https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+        
+        .carousel-item.slide-3 {
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+        
+        .carousel-item.slide-4 {
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+        
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            padding: 0 20px;
+        }
+        
+        .carousel-content {
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: slideInUp 1s ease-out;
+            width: 100%;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .carousel-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+            letter-spacing: -1px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ffffff, #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .carousel-content p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+        }
+        
+        .carousel-indicators {
+            bottom: 30px;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 5px;
+            background-color: rgba(255,255,255,0.5);
+            border: 2px solid rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicators [data-bs-target].active {
+            background-color: #ffeb3b;
+            border-color: #ffeb3b;
+            transform: scale(1.2);
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-control-prev {
+            left: 30px;
+        }
+        
+        .carousel-control-next {
+            right: 30px;
+        }
+        
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .btn-hero {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            margin: 0 15px 10px 0;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+        
+        .btn-hero-primary {
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            color: #333;
+            border: 2px solid #ffeb3b;
+            box-shadow: 0 8px 25px rgba(255,235,59,0.3);
+        }
+        
+        .btn-hero-primary:hover {
+            background: linear-gradient(45deg, #ffc107, #ffeb3b);
+            color: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255,235,59,0.5);
+        }
+        
+        .btn-hero-outline {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-hero-outline:hover {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255,255,255,0.3);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, var(--light-blue), #e8f4fd);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,188,212,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .about-card {
+            background: rgba(255,255,255,0.95);
+            padding: 4rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .about-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--water-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,86,179,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .stats-row {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,86,179,0.1);
+        }
+        
+        .stats-item h4 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--water-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Role Cards */
+        .role-card {
+            background: rgba(255,255,255,0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            height: 100%;
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,188,212,0.05), transparent);
+            transition: left 0.6s;
+        }
+        
+        .role-card:hover::before {
+            left: 100%;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            border-color: rgba(0,188,212,0.3);
+        }
+        
+        .role-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--water-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,86,179,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .role-card:hover .role-icon {
+            transform: scale(1.1) rotateY(10deg);
+            box-shadow: 0 15px 40px rgba(0,86,179,0.4);
+        }
+        
+        .role-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .role-card p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        /* Buttons */
+        .btn-custom {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            margin: 8px;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-custom:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-blue), #003d82);
+            color: white;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 8px 25px rgba(0,86,179,0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, #003d82, var(--primary-blue));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,86,179,0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: linear-gradient(135deg, var(--secondary-cyan), #0097a7);
+            color: white;
+            border: 2px solid var(--secondary-cyan);
+            box-shadow: 0 8px 25px rgba(0,188,212,0.3);
+        }
+        
+        .btn-secondary-custom:hover {
+            background: linear-gradient(135deg, #0097a7, var(--secondary-cyan));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,188,212,0.4);
+        }
+        
+        .btn-outline-custom {
+            background: rgba(0,86,179,0.05);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,86,179,0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer h5 {
+            color: var(--secondary-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .footer p, .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: var(--secondary-cyan);
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--water-gradient);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,188,212,0.3);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Enhanced Feature Lists */
+        .feature-list {
+            list-style: none !important;
+            padding-left: 0 !important;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,86,179,0.1);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .feature-list li:hover {
+            transform: translateX(5px);
+            color: var(--primary-blue);
+            background: rgba(0,188,212,0.05);
+            padding-left: 15px;
+            border-radius: 8px;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        /* Enhanced role descriptions */
+        .role-card p {
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+        
+        .role-card h5 {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-content h1 {
+                font-size: 3rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .btn-hero {
+                font-size: 0.9rem;
+                padding: 12px 25px;
+                margin: 8px;
+                display: block;
+                width: 85%;
+                margin: 10px auto;
+                text-align: center;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .role-card {
+                padding: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .about-card {
+                padding: 2.5rem;
+            }
+            
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 45px;
+                height: 45px;
+                display: none; /* Hide on mobile for better UX */
+            }
+            
+            .navbar-brand img {
+                height: 40px;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+            
+            .carousel-overlay {
+                padding: 0 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .carousel-content {
+                padding: 0 15px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+                line-height: 1.2;
+            }
+            
+            .carousel-content p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+                line-height: 1.5;
+            }
+            
+            .role-card {
+                padding: 1.5rem;
+            }
+            
+            .btn-hero {
+                font-size: 0.8rem;
+                padding: 10px 20px;
+                width: 90%;
+                margin: 8px auto;
+            }
+        }
+    </style>
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="90" tabindex="0">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="images/logo.png" alt="Drop2Life Logo">
+                Drop2Life
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#who">Who We Are</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#authorities">Authorities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#users">Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#operator">Operator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#technician">Technician</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section id="home">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <!-- Slide 1: Smart Water Monitoring -->
+                <div class="carousel-item active slide-1">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content" data-aos="fade-up" data-aos-duration="1000">
+                            <h1>Smart Water Monitoring</h1>
+                            <p>Revolutionary digital platform transforming water governance with real-time monitoring, transparent complaint management, and automated field operations across rural and urban communities</p>
+                            <div class="mt-4">
+                                <a href="#about" class="btn-hero btn-hero-primary">Discover More</a>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Mobile App for Citizens -->
+                <div class="carousel-item slide-2">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content" data-aos="fade-up" data-aos-duration="1000">
+                            <h1>Mobile App for Citizens</h1>
+                            <p>Download our powerful mobile app to report water issues instantly, upload photo/video evidence, track complaint status in real-time, and stay updated with your local water schedule</p>
+                            <div class="mt-4">
+                                <a href="#users" class="btn-hero btn-hero-primary">Download Mobile App</a>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: IoT-Enabled Operations -->
+                <div class="carousel-item slide-3">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content" data-aos="fade-up" data-aos-duration="1000">
+                            <h1>IoT-Enabled Operations</h1>
+                            <p>Advanced smart pump operations with automated technician assignment, real-time field monitoring, and intelligent rotation systems ensuring maximum efficiency and complete accountability</p>
+                            <div class="mt-4">
+                                <a href="#operator" class="btn-hero btn-hero-primary">For Field Operators</a>
+                                <a href="#technician" class="btn-hero btn-hero-outline">For Technicians</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Eco Points & Sustainability -->
+                <div class="carousel-item slide-4">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content" data-aos="fade-up" data-aos-duration="1000">
+                            <h1>Eco Points & Rewards</h1>
+                            <p>Join our sustainability initiative! Earn eco-points for environmental actions, promote water conservation, and help build accountable governance for future generations while making a real impact</p>
+                            <div class="mt-4">
+                                <a href="#about" class="btn-hero btn-hero-primary">Learn About Impact</a>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Drop2Life</h2>
+                <p>Transforming water governance through digital innovation</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                        <div class="about-card" data-aos="fade-up" data-aos-duration="1000">
+                            <div class="about-icon">
+                                <i class="bi bi-droplet-fill"></i>
+                            </div>
+                            <h3>Smart Water Supply & Complaint Management System</h3>
+                            <p class="lead">Drop2Life is a comprehensive digital water-governance platform designed to modernize how rural and urban local bodies manage water supply, complaints, field operations, and multi-level workflows.</p>
+                            <p>Our system ensures transparent service delivery, real-time monitoring, complaint escalation, and automated technician assignment, making water distribution more efficient, accountable, and citizen-friendly.</p>
+                            <div class="row text-center stats-row">
+                                <div class="col-md-4 stats-item" data-aos="fade-up" data-aos-delay="100">
+                                    <h4>20+</h4>
+                                    <p>Database Tables</p>
+                                </div>
+                                <div class="col-md-4 stats-item" data-aos="fade-up" data-aos-delay="200">
+                                    <h4>6+</h4>
+                                    <p>User Roles</p>
+                                </div>
+                                <div class="col-md-4 stats-item" data-aos="fade-up" data-aos-delay="300">
+                                    <h4>24/7</h4>
+                                    <p>Monitoring</p>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are Section -->
+    <section id="who" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Who We Are</h2>
+                <p>Integrated teams working together to deliver reliable water services.</p>
+            </div>
+
+            <div class="row align-items-stretch">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="role-card">
+                        <div class="role-icon"><i class="bi bi-people-fill"></i></div>
+                        <h4>Community</h4>
+                        <p>Residents who report issues, track tickets, and participate in eco-initiatives.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="role-card">
+                        <div class="role-icon"><i class="bi bi-gear-fill"></i></div>
+                        <h4>Operators</h4>
+                        <p>Field teams managing pumps, daily checklists and immediate on-site actions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="role-card">
+                        <div class="role-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                        <h4>Authorities</h4>
+                        <p>Block, Panchayat and District officers who oversee escalation and policy enforcement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="#authorities" class="btn-custom btn-outline-custom">Meet Authorities</a>
+                <a href="#users" class="btn-custom btn-primary-custom">Citizen Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authorities Section -->
+    <section id="authorities" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Who We Are – Authorities</h2>
+                <p>Multi-level government officials ensuring water governance accountability</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h4>District Collector</h4>
+                        <p>Highest administrative authority overseeing district-wide water supply operations and policy implementation.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4>District Officer</h4>
+                        <p>Manages district-level sanitation and water quality, handles escalated complaints and monitors compliance.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h4>Block Officer</h4>
+                        <p>Supervises block-level operations, assigns technicians, and manages panchayat coordination.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4>Panchayat Officer</h4>
+                        <p>Village-level administration, direct citizen interaction, and local water supply management.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <h4 class="mb-4">Authority Login</h4>
+                <a href="login.php" class="btn-custom btn-primary-custom">Login as Collector</a>
+                <a href="dws_login.php" class="btn-custom btn-secondary-custom">Login as Other Authorities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Users Section -->
+    <section id="users" class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Users</h2>
+                <p>Citizens at the heart of water governance</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <h4>Public Users & Residents</h4>
+                        <p>Empowering citizens with cutting-edge digital tools for transparent water governance. Report issues instantly, track progress in real-time, and earn rewards for environmental stewardship. Join thousands of residents making a difference in their communities through smart technology.</p>
+                        
+                        <div class="mt-4">
+                            <h5>🌟 Citizen Superpowers:</h5>
+                            <ul class="text-start d-inline-block feature-list">
+                                <li>📱 <strong>Instant Reporting:</strong> Report leakages, pipe damage & water quality issues</li>
+                                <li>📸 <strong>Visual Evidence:</strong> Upload photos/videos for faster resolution</li>
+                                <li>🔄 <strong>Live Tracking:</strong> Monitor complaint progress in real-time</li>
+                                <li>📅 <strong>Smart Schedules:</strong> Get personalized water supply notifications</li>
+                                <li>🌱 <strong>Eco Rewards:</strong> Earn points for sustainable practices & conservation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="user_manual.pdf" class="btn-custom btn-primary-custom" download>
+                                <i class="bi bi-download"></i> User Manual PDF
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.drop2life.citizen" class="btn-custom btn-secondary-custom" target="_blank">
+                                <i class="bi bi-google-play"></i> Download Android App
+                            </a>
+                            <a href="https://apps.apple.com/app/drop2life-citizen/id123456789" class="btn-custom btn-outline-custom" target="_blank">
+                                <i class="bi bi-apple"></i> Download iOS App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operators Section (rename anchor to singular) -->
+    <section id="operator" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Operator</h2>
+                <p>Field professionals ensuring water supply operations</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-gear-fill"></i>
+                        </div>
+                        <h4>Pump Operators</h4>
+                        <p>The heroes behind reliable water supply! Our field champions ensure 24/7 water operations through smart monitoring, precision maintenance, and data-driven quality control. Every day, they safeguard community health with professional excellence and cutting-edge technology.</p>
+                        
+                        <div class="mt-4">
+                            <h5>💪 Operator Excellence:</h5>
+                            <ul class="text-start d-inline-block feature-list">
+                                <li>⚡ <strong>Smart Operations:</strong> Daily pump monitoring & automated systems</li>
+                                <li>📊 <strong>Tank Management:</strong> Precision water level control & optimization</li>
+                                <li>🔧 <strong>Valve Expertise:</strong> Professional condition assessments</li>
+                                <li>🧪 <strong>Quality Testing:</strong> TDS & turbidity measurements with photo proof</li>
+                                <li>🕵️ <strong>Leak Detection:</strong> Advanced monitoring & immediate reporting</li>
+                                <li>📋 <strong>Digital Logs:</strong> Comprehensive equipment maintenance records</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="operator_manual.pdf" class="btn-custom btn-primary-custom" download>
+                                <i class="bi bi-download"></i> Operator Manual PDF
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.drop2life.operator" class="btn-custom btn-secondary-custom" target="_blank">
+                                <i class="bi bi-google-play"></i> Download Operator App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technicians Section (rename anchor to singular) -->
+    <section id="technician" class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technician</h2>
+                <p>Expert field staff for maintenance and complaint resolution</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h4>Field Technicians</h4>
+                        <p>Expert problem-solvers bringing innovation to water infrastructure! Our skilled technicians combine technical mastery with smart technology to deliver rapid solutions. Through intelligent workload distribution and advanced tools, they ensure every community enjoys reliable water access.</p>
+                        
+                        <div class="mt-4">
+                            <h5>🔧 Technical Mastery:</h5>
+                            <ul class="text-start d-inline-block feature-list">
+                                <li>🚀 <strong>Rapid Resolution:</strong> Swift complaint handling & expert repairs</li>
+                                <li>🔨 <strong>Advanced Installation:</strong> Professional equipment setup & upgrades</li>
+                                <li>🛠️ <strong>Infrastructure Care:</strong> Pipes, tanks & system maintenance</li>
+                                <li>💧 <strong>Quality Solutions:</strong> Water purity issue resolution</li>
+                                <li>📋 <strong>Field Intelligence:</strong> Comprehensive inspection & smart reporting</li>
+                                <li>📱 <strong>Digital Documentation:</strong> Real-time photo evidence & service tracking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="technician_manual.pdf" class="btn-custom btn-primary-custom" download>
+                                <i class="bi bi-download"></i> Technician Manual PDF
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.drop2life.technician" class="btn-custom btn-secondary-custom" target="_blank">
+                                <i class="bi bi-google-play"></i> Download Technician App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Drop2Life</h5>
+                    <p>Smart Water Supply & Complaint Management System for transparent, efficient, and accountable water governance.</p>
+                    <!--<div class="social-links">
+                        <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="bi bi-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+                    </div>-->
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#authorities">Authorities</a></li>
+                        <li><a href="#users">Users</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#operator">Operator</a></li>
+                        <li><a href="#technician">Technician</a></li>
+                        <li><a href="login.php">Login</a></li>
+                       <!--<li><a href="user_register.php">Register</a></li>-->
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="bi bi-envelope"></i> maiyamkannanfire1975@gmail.com</p>
+                    <p><i class="bi bi-telephone"></i> +91 9444189663</p>
+                    <p><i class="bi bi-geo-alt"></i> Government Water Department<br>Digital Governance Initiative</p>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 Drop2Life. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Developed for Digital Water Governance</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Initialize Bootstrap ScrollSpy
+        const scrollSpy = new bootstrap.ScrollSpy(document.body, {
+            target: '#navbarNav',
+            offset: 100
+        });
+
+        // Smooth scrolling for navbar links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 85; // Account for fixed navbar
+                        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 86, 179, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'linear-gradient(135deg, #0056b3, #00bcd4)';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all role cards and about cards
+        document.querySelectorAll('.role-card, .about-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Auto-close mobile navbar when link is clicked
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                }
+            });
+        });
+
+        // Download button functionality
+        document.querySelectorAll('[download]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // You can add actual file validation here
+                const fileName = this.getAttribute('href');
+                console.log('Downloading:', fileName);
+                // Add download tracking analytics here if needed
+            });
+        });
+
+        // External app links - Updated for mobile app stores
+        document.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.includes('play.google.com') || href.includes('apps.apple.com')) {
+                    // For demo purposes, show alert. In production, these would be real app store links
+                    e.preventDefault();
+                    const appType = this.textContent.includes('iOS') ? 'iOS App Store' : 'Google Play Store';
+                    alert(`${appType} link - Mobile app will be available soon!\n\nApp Features:\n• Real-time complaint reporting\n• Photo/video evidence upload\n• Live status tracking\n• Water schedule notifications\n• Eco-points rewards system`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
